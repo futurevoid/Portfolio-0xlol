@@ -2,64 +2,54 @@
    DATA — verbatim from CV (single source of truth)
    ============================================================ */
 const CV = {
-  name:"Tamer Saeed", role:"Penetration Tester", handle:"0xlol",
+  name:"Tamer Saeed", role:"Penetration Testing Engineer", handle:"0xlol",
   contact:{
-    email:"tamersaied96@gmail.com", phone:"+20 1015548577", location:"Egypt",
-    linkedin:"https://linkedin.com/in/0xlol/", tryhackme:"https://tryhackme.com/p/0XLOL"
+    email:"tamersaied96@gmail.com", location:"Riyadh",
+    linkedin:"https://linkedin.com/in/0xlol", tryhackme:"https://tryhackme.com/p/0XLOL"
   },
-  summary:"Penetration Tester specialising in web application, API, and network security, with disclosed findings on production systems via HackerOne and a black-box assessment delivering 10 vulnerabilities across Critical to Medium severity (highest CVSS 9.4). Executes end-to-end engagements — reconnaissance, exploitation, privilege escalation, and CVSS-scored reporting — aligned with OWASP Top 10 and MITRE ATT&CK; proficient with Burp Suite, Nmap, Metasploit, SQLMap, Hydra, Gobuster, and Python/Bash scripting. Also designs and operates SOC infrastructure (ELK Stack, Shuffle SOAR, TheHive, Elastic Defend EDR) for threat detection, incident response, and adversary emulation.",
+  summary:"Penetration tester and bug bounty hunter focused on web, API, and network testing with Burp Suite, Nmap, and Metasploit. Reported account takeover and IDOR issues on HackerOne, and delivered a black-box assessment with 10 findings (top CVSS 9.4). CAPT certified; BSc in Applied AI.",
   education:{
-    degree:"Bachelor in Applied Artificial Intelligence",
-    org:"Damietta University, New Damietta, Egypt", when:"10/2022 – Present",
+    degree:"BSc Applied Artificial Intelligence",
+    org:"Damietta University, New Damietta, Egypt", when:"10/2022 – 06/2026",
     coursework:["Computer Networks","Data Communication","IoT","Embedded Systems","Cryptography"]
   },
   experience:[
     {title:"Bug Bounty & Vulnerability Researcher", org:"HackerOne", when:"01/2026 – Present", bullets:[
-      "Conducted web application and API security testing on live production environments, identifying authentication and authorization vulnerabilities and proposing remediation steps.",
-      "Performed reconnaissance, endpoint discovery, and vulnerability analysis to surface exploitable security weaknesses and verify exploitability.",
-      "Developed proof-of-concept exploits and submitted structured reports through responsible disclosure workflows, facilitating timely vendor remediation.",
-      "Used Burp Suite and manual HTTP request manipulation to validate and exploit complex web and API vulnerabilities."
+      "Found a JWT session cookie replay on trendyol.com that allowed account takeover.",
+      "Found an IDOR on demeter-api.trendyol.com: changing the user_id parameter read and modified other users' data."
     ]},
-    {title:"Vulnerability Assessment — Student Portal & Subdomains", org:"Independent Security Research (Black-Box)", when:"May 2026", bullets:[
-      "Conducted a black-box vulnerability assessment against a university student portal and associated subdomains, identifying 10 vulnerabilities spanning Critical to Medium severity.",
-      "Discovered and documented a critical session management flaw (CVSS 9.4) enabling full account takeover through server-side session non-invalidation post-logout.",
-      "Identified Stored XSS (CVSS 8.3), IDOR enabling unauthenticated mass profile image enumeration (CVSS 7.5), absent server-side input validation (CVSS 7.1), and unauthenticated API surface exposure (CVSS 7.5).",
-      "Documented five medium-severity information disclosure findings: Django DEBUG mode in production, framework version leakage, backend module exposure via unminified JS, national identity parsing in client-side code.",
-      "Produced a structured assessment report: executive summary, scope, CVSS-scored findings with PoC exploits, risk heat map, and prioritised remediation roadmap."
+    {title:"Vulnerability Assessment (Black-Box)", org:"University student portal and subdomains (Django 3.0.2)", when:"05/2026", bullets:[
+      "Delivered 10 findings: 1 Critical, 4 High, 5 Medium. The top finding was an account takeover at CVSS 9.4.",
+      "Wrote the report with CVSS v3.1 scoring, proof of concept, and remediation steps."
     ]},
-    {title:"Associate Penetration Tester (Training & Labs)", org:"Hackviser", when:"08/2025 – 10/2025", bullets:[
-      "Completed end-to-end penetration testing across network, web, and hybrid environments, identifying vulnerabilities and documenting remediation recommendations.",
-      "Executed vulnerability analysis, exploitation, and post-exploitation on Linux and Windows systems including privilege escalation and persistence validation.",
-      "Conducted web and API penetration testing using Nmap, Burp Suite, SQLMap, Metasploit, Hydra, and Gobuster combined with manual injection and HTTP request manipulation.",
-      "Practiced OWASP Top 10 techniques and simulated real-world attack scenarios to prioritize high-risk issues and produce concise technical reports.",
-      "Applied OSINT, cryptography concepts, and social engineering in lab-based simulations."
-    ]},
-    {title:"Cybersecurity Analyst (Virtual Experience)", org:"Mastercard / Forage", when:"04/2024", bullets:[
-      "Completed virtual job simulation within Mastercard's Security Awareness Team, identifying and reporting phishing and social engineering threats.",
-      "Evaluated security awareness gaps and contributed to developing targeted training and mitigation plans for employees.",
-      "Strengthened incident analysis and threat identification through simulated response and stakeholder communication."
+    {title:"Cybersecurity Analyst (Virtual Experience)", org:"Mastercard via Forage", when:"04/2024", bullets:[
+      "Phishing and social engineering awareness simulation."
     ]}
   ],
+  training:[
+    {title:"Associate Penetration Tester Labs", org:"Hackviser", when:"08/2025 – 10/2025"}
+  ],
   findings:[
-    {sev:"crit", name:"Account Takeover (ATO)", target:"trendyol.com · HackerOne",
-     desc:"Identified JWT session cookie replay vulnerability enabling full account takeover through reuse of valid session tokens, resulting in unauthorized access to user accounts."},
-    {sev:"crit", name:"Session Non-Invalidation — Account Takeover", target:"Student Portal · Independent VA", cvss:"9.4",
-     desc:"Server-side sessions were not invalidated on logout, enabling full account takeover by replaying a post-logout session token."},
-    {sev:"high", name:"Insecure Direct Object Reference (IDOR)", target:"demeter-api.trendyol.com · HackerOne",
-     desc:"Discovered IDOR via manipulated user_id parameter, enabling unauthorized access and modification of user account data through direct API requests."},
-    {sev:"high", name:"Stored Cross-Site Scripting (XSS)", target:"Student Portal · Independent VA", cvss:"8.3",
+    {sev:"crit", name:"Account Takeover via JWT Session Cookie Replay", target:"trendyol.com · HackerOne",
+     desc:"A valid JWT session cookie could be replayed, allowing account takeover."},
+    {sev:"crit", name:"Account Takeover", target:"University student portal · black-box assessment", cvss:"9.4",
+     desc:"Top finding of the assessment (10 findings: 1 Critical, 4 High, 5 Medium)."},
+    {sev:"high", name:"Stored Cross-Site Scripting (XSS)", target:"University student portal · black-box assessment", cvss:"8.3",
      desc:"Persisted cross-site scripting allowing attacker-controlled script execution within other users' authenticated sessions."},
-    {sev:"high", name:"IDOR — Unauthenticated Profile Image Enumeration", target:"Student Portal · Independent VA", cvss:"7.5",
+    {sev:"high", name:"IDOR — Unauthenticated Profile Image Enumeration", target:"University student portal · black-box assessment", cvss:"7.5",
      desc:"Direct object reference permitted unauthenticated mass enumeration of user profile images across the platform."},
-    {sev:"high", name:"Unauthenticated API Surface Exposure", target:"Student Portal · Independent VA", cvss:"7.5",
+    {sev:"high", name:"Unauthenticated API Surface Exposure", target:"University student portal · black-box assessment", cvss:"7.5",
      desc:"Sensitive API endpoints were reachable without authentication, exposing functionality and data to unauthenticated callers."},
-    {sev:"high", name:"Absent Server-Side Input Validation", target:"Student Portal · Independent VA", cvss:"7.1",
-     desc:"Server-side input validation was absent, leaving endpoints exposed to malformed and malicious input."}
+    {sev:"high", name:"Absent Server-Side Input Validation", target:"University student portal · black-box assessment", cvss:"7.1",
+     desc:"Server-side input validation was absent, leaving endpoints exposed to malformed and malicious input."},
+    {sev:"disc", name:"Insecure Direct Object Reference (IDOR)", target:"demeter-api.trendyol.com · HackerOne",
+     desc:"Changing the user_id parameter read and modified other users' data."}
   ],
   skills:{
-    Core:["Penetration Testing","Web Application Security","API Security","Network Security","Vulnerability Analysis","Exploitation","Privilege Escalation","SIEM","SOC Operations","Incident Response","Security Automation (SOAR)","Threat Intelligence","EDR","Detection Engineering","Adversary Emulation","OSINT","Enumeration","Python","Bash / Shell Scripting"],
-    Tools:["Burp Suite","Metasploit","Nmap","SQLMap","Hydra","Gobuster","Wireshark","Mythic C2","ELK Stack (Elasticsearch, Logstash, Kibana)","TheHive","Shuffle SOAR","Elastic Defend","Fleet Server","T-Pot Honeypots","Docker","Linux"],
-    Methodologies:["OWASP Top 10","MITRE ATT&CK","Cyber Kill Chain","Reconnaissance","Post-Exploitation","Threat Hunting","Log Analysis","Threat Detection & Response"]
+    Core:["Web & API Testing (OWASP Top 10)","Network Testing","Exploitation","Privilege Escalation","OSINT","Reporting","SIEM","SOC Operations","Incident Response","Security Automation (SOAR)","Threat Intelligence","EDR","Detection Engineering","Adversary Emulation"],
+    Tools:["Burp Suite","Nmap","Metasploit","SQLMap","Hydra","Gobuster","Wireshark","ELK","Elastic Defend","TheHive","Shuffle","Mythic C2","Fleet Server","T-Pot Honeypots","Docker"],
+    Methodologies:["OWASP Top 10","MITRE ATT&CK","Cyber Kill Chain","Reconnaissance","Post-Exploitation","Threat Hunting","Log Analysis","Threat Detection & Response"],
+    Languages:["Python","Bash","Linux","Windows","Arabic (native)","English (near-native)"]
   },
   certs:[
     {name:"Certified Associate Penetration Tester (CAPT)", bullets:[
@@ -73,11 +63,11 @@ const CV = {
     ]}
   ],
   projects:[
-    {feat:true, name:"SOClify — SOC-as-a-Service Platform", when:"Graduation Project · 2026", url:"https://soclify.vercel.app", bullets:[
-      "Designed and deployed SOClify, an end-to-end SOC-as-a-Service platform unifying SIEM, SOAR, and EDR into a self-hosted managed security stack with tiered cloud, hybrid, and on-premises models.",
-      "Built the SIEM layer on the ELK Stack (Elasticsearch, Logstash, Kibana) with custom detection dashboards, log aggregation, TLS-secured transport, and threat-correlation alerting rules.",
-      "Engineered an automated incident-response pipeline with Shuffle SOAR and TheHive 5, chaining Kibana webhook ingestion → automated case creation → real-time Telegram analyst alerts.",
-      "Deployed Elastic Defend EDR via Fleet Server for endpoint telemetry, malware prevention, and automated host isolation.",
+    {feat:true, name:"SOClify — SOC-as-a-Service Platform", when:"Graduation Project", url:"https://soclify.vercel.app", bullets:[
+      "Self-hosted SOC-as-a-Service across 3 servers.",
+      "ELK SIEM, Elastic Defend EDR via Fleet, TheHive, and Shuffle SOAR.",
+      "An SSH brute-force alert opens a TheHive case and sends a Telegram message.",
+      "Detections were tested and tuned.",
       "Validated detection coverage via adversary emulation mapped to MITRE ATT&CK — SSH brute-force @T1110@, compromised credentials @T1078@, Mythic C2 delivery, HTTPS beaconing, and post-exploitation execution @T1105@ @T1071@ @T1059@ — confirming EDR alerting, host isolation, and automated SOAR case creation fired as designed.",
       "Operated T-Pot honeypots and a threat-intelligence pipeline (MalwareBazaar, URLhaus, OTX, VirusTotal); hardened Linux infrastructure with OOM tuning and automated backup & recovery."
     ]},
@@ -132,10 +122,10 @@ const R = {
   },
   findings(){
     const items = CV.findings.map(f=>`<div class="finding">
-      <div class="h"><span class="sev ${esc(f.sev)}">${f.sev==='crit'?'critical':'high'}</span><span class="vname">${esc(f.name)}</span>${f.cvss?`<span class="cvss">CVSS ${esc(f.cvss)}</span>`:''}</div>
+      <div class="h"><span class="sev ${esc(f.sev)}">${f.sev==='crit'?'critical':'disclosed'}</span><span class="vname">${esc(f.name)}</span>${f.cvss?`<span class="cvss">CVSS ${esc(f.cvss)}</span>`:''}</div>
       <div class="tgt">target › ${esc(f.target)}</div><p>${esc(f.desc)}</p></div>`).join('');
     return `<div class="blk"><h2 class="sec">findings <span class="tag">disclosed</span></h2>${items}
-    <div class="line muted">CVSS scores are from the independent black-box assessment; HackerOne items reflect vulnerability class.</div></div>`;
+    <div class="line muted">CVSS scores are from the independent black-box assessment; HackerOne items are listed without a severity or score.</div></div>`;
   },
   skills(){
     const rows = Object.entries(CV.skills).map(([k,v])=>`<div class="skillrow">
@@ -154,13 +144,19 @@ const R = {
       <ul>${p.bullets.map(b=>`<li>${attify(b)}</li>`).join('')}</ul></div>`).join('');
     return `<div class="blk"><h2 class="sec">projects <span class="tag">build log</span></h2>${items}</div>`;
   },
+  training(){
+    const items = CV.training.map(x=>`<div class="entry">
+      <div class="h"><span class="title">${esc(x.title)}</span><span class="when">${esc(x.when)}</span></div>
+      <div class="org">${esc(x.org)}</div></div>`).join('');
+    return `<div class="blk"><h2 class="sec">training <span class="tag">labs</span></h2>${items}</div>`;
+  },
   stats(){
     const n=CV.findings, crit=n.filter(f=>f.sev==='crit').length;
     const maxCvss=Math.max(...n.filter(f=>f.cvss).map(f=>parseFloat(f.cvss)));
     const tools=CV.skills.Tools.length;
     const row=(k,v)=>`<span class="k">${k}</span><span>${esc(v)}</span>`;
     return `<div class="blk contact"><h2 class="sec">stats <span class="tag">telemetry</span></h2><div class="kv">
-${row('findings',n.length+' disclosed')}${row('critical',crit)}${row('highest cvss',maxCvss.toFixed(1))}
+${row('findings listed',n.length)}${row('critical',crit)}${row('highest cvss',maxCvss.toFixed(1))}
 ${row('tools',tools)}${row('certs',CV.certs.length)}${row('projects',CV.projects.length)}
 </div></div>`;
   },
@@ -169,7 +165,6 @@ ${row('tools',tools)}${row('certs',CV.certs.length)}${row('projects',CV.projects
     return `<div class="blk contact"><h2 class="sec">contact <span class="tag">handshake</span></h2>
 <div class="kv">
 <span class="k">email</span><span><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></span>
-<span class="k">phone</span><span>${esc(c.phone)}</span>
 <span class="k">location</span><span>${esc(c.location)}</span>
 <span class="k">linkedin</span><span><a href="${esc(safeUrl(c.linkedin))}" target="_blank" rel="noopener noreferrer">${esc(c.linkedin.replace('https://',''))}</a></span>
 <span class="k">tryhackme</span><span><a href="${esc(safeUrl(c.tryhackme))}" target="_blank" rel="noopener noreferrer">${esc(c.tryhackme.replace('https://',''))}</a></span>
@@ -181,6 +176,7 @@ const NAV = [
   {cmd:"whoami",       fn:"whoami",     hint:"summary"},
   {cmd:"education",    fn:"education",  hint:"academic"},
   {cmd:"experience",   fn:"experience", hint:"field ops"},
+  {cmd:"training",     fn:"training",   hint:"labs"},
   {cmd:"findings",     fn:"findings",   hint:"disclosed bugs"},
   {cmd:"skills",       fn:"skills",     hint:"arsenal"},
   {cmd:"certs",        fn:"certs",      hint:"credentials"},
@@ -193,7 +189,7 @@ const NAV = [
 /* aliases */
 const ALIAS = {summary:"whoami", about:"whoami", exp:"experience", work:"experience",
   bugs:"findings", finding:"findings", cert:"certs", certifications:"certs",
-  project:"projects", proj:"projects", edu:"education", "?":"help", ls:"help", man:"help"};
+  project:"projects", proj:"projects", edu:"education", labs:"training", hackviser:"training", "?":"help", ls:"help", man:"help"};
 
 function run(raw){
   const cmd = raw.trim(); if(!cmd) return;
@@ -213,7 +209,7 @@ function run(raw){
 }
 
 function dumpAll(){
-  ["whoami","education","experience","findings","skills","certs","projects","stats","contact"]
+  ["whoami","education","experience","training","findings","skills","certs","projects","stats","contact"]
     .forEach(k=>out(R[k]()));
 }
 
@@ -243,8 +239,8 @@ function banner(){
   out(`<pre class="line banner">
  ████  ██  ██ ██      ██████  ██
 ██  ██  ████  ██     ██    ██ ██       <span class="muted">TAMER SAEED</span>
-██  ██   ██   ██     ██    ██ ██       <span class="br">Penetration Tester</span>
- ████   ████  ██████  ██████  ██████   <span class="muted">offensive security · SOC engineering</span>
+██  ██   ██   ██     ██    ██ ██       <span class="br">Penetration Testing Engineer</span>
+ ████   ████  ██████  ██████  ██████   <span class="muted">penetration testing · bug bounty</span>
 </pre>`);
 }
 async function boot(){
