@@ -70,7 +70,7 @@ The profile lives in two mirrored places — keep them in sync:
 ## Notes
 
 - Responsive down to mobile; honours `prefers-reduced-motion`; keyboard accessible.
-- Fonts (Chakra Petch + JetBrains Mono) load from Google Fonts with a monospace fallback,
+- Fonts (Syncopate + Space Mono) load from Google Fonts with a monospace fallback,
   so it still looks right offline or if fonts are blocked.
 
 ## Security hardening
