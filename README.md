@@ -1,6 +1,6 @@
 # 0xlol // operator console
 
-An interactive, terminal-styled security portfolio for **Tamer Saeed — Penetration Tester**.
+An interactive, terminal-styled security portfolio for **Tamer Saeed — Penetration Testing Engineer**.
 The site behaves like an offensive-security operator shell: boot in, then **type or click**
 commands (`whoami`, `findings`, `projects`, `skills`, …) and your CV streams back as command output.
 
@@ -48,13 +48,14 @@ gunicorn -w 2 -b 0.0.0.0:8000 app:app
 |---|---|
 | `whoami` | summary / identity |
 | `education` | degree + coursework |
-| `experience` | roles at HackerOne, Hackviser, Mastercard/Forage |
-| `findings` | disclosed bugs (ATO, IDOR) |
+| `experience` | HackerOne, black-box assessment, Mastercard/Forage |
+| `training` | Hackviser labs |
+| `findings` | ATO and IDOR findings |
 | `skills` | Core / Tools / Methodologies |
 | `certs` | CAPT, Google Cybersecurity |
-| `projects` | SOClify (featured) + TryHackMe |
+| `projects` | SOClify |
 | `stats` | quick counts (findings, critical, top CVSS) |
-| `contact` | email, phone, LinkedIn, TryHackMe |
+| `contact` | email, LinkedIn, TryHackMe |
 | `resume` | dumps every section at once |
 | `api` | queries the Flask `/api/profile` endpoint |
 | `help` · `clear` | command index · wipe screen |

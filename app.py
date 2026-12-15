@@ -28,83 +28,60 @@ limiter = Limiter(
 # --- single source of truth (mirrors the embedded front-end data) ----------
 PROFILE = {
     "name": "Tamer Saeed",
-    "role": "Penetration Tester",
+    "role": "Penetration Testing Engineer",
     "handle": "0xlol",
     "contact": {
         "email": "tamersaied96@gmail.com",
-        "phone": "+20 1015548577",
-        "location": "Egypt",
-        "linkedin": "https://linkedin.com/in/0xlol/",
+        "location": "Riyadh",
+        "linkedin": "https://linkedin.com/in/0xlol",
         "tryhackme": "https://tryhackme.com/p/0XLOL",
     },
     "summary": (
-        "Penetration Tester specialising in web application, API, and network security, with "
-        "disclosed findings on production systems via HackerOne and a black-box assessment "
-        "delivering 10 vulnerabilities across Critical to Medium severity (highest CVSS 9.4). "
-        "Executes end-to-end engagements — reconnaissance, exploitation, privilege escalation, "
-        "and CVSS-scored reporting — aligned with OWASP Top 10 and MITRE ATT&CK; proficient with "
-        "Burp Suite, Nmap, Metasploit, SQLMap, Hydra, Gobuster, and Python/Bash scripting. Also "
-        "designs and operates SOC infrastructure (ELK Stack, Shuffle SOAR, TheHive, Elastic "
-        "Defend EDR) for threat detection, incident response, and adversary emulation."
+        "Penetration tester and bug bounty hunter focused on web, API, and network testing with "
+        "Burp Suite, Nmap, and Metasploit. Reported account takeover and IDOR issues on HackerOne, "
+        "and delivered a black-box assessment with 10 findings (top CVSS 9.4). CAPT certified; "
+        "BSc in Applied AI."
     ),
     "education": {
-        "degree": "Bachelor in Applied Artificial Intelligence",
-        "org": "Damietta University, New Damietta, Egypt",
-        "when": "10/2022 – Present",
-        "coursework": ["Computer Networks", "Data Communication", "IoT",
-                       "Embedded Systems", "Cryptography"],
+        "degree": "BSc Applied Artificial Intelligence",
+        "org": "Damietta University",
+        "when": "10/2022 – 06/2026",
     },
     "experience": [
         {"title": "Bug Bounty & Vulnerability Researcher", "org": "HackerOne",
          "when": "01/2026 – Present"},
-        {"title": "Vulnerability Assessment — Student Portal & Subdomains",
-         "org": "Independent Security Research (Black-Box)", "when": "May 2026"},
-        {"title": "Associate Penetration Tester (Training & Labs)", "org": "Hackviser",
-         "when": "08/2025 – 10/2025"},
-        {"title": "Cybersecurity Analyst (Virtual Experience)", "org": "Mastercard / Forage",
+        {"title": "Vulnerability Assessment (Black-Box)",
+         "org": "University student portal and subdomains (Django 3.0.2)", "when": "05/2026"},
+        {"title": "Cybersecurity Analyst (Virtual Experience)", "org": "Mastercard via Forage",
          "when": "04/2024"},
     ],
+    "training": [
+        {"title": "Associate Penetration Tester Labs", "org": "Hackviser",
+         "when": "08/2025 – 10/2025"},
+    ],
     "findings": [
-        {"sev": "critical", "name": "Account Takeover (ATO)",
+        {"sev": "critical", "name": "Account Takeover via JWT Session Cookie Replay",
          "target": "trendyol.com · HackerOne"},
-        {"sev": "critical", "name": "Session Non-Invalidation — Account Takeover",
-         "target": "Student Portal · Independent VA", "cvss": "9.4"},
-        {"sev": "high", "name": "Insecure Direct Object Reference (IDOR)",
+        {"sev": "critical", "name": "Account Takeover",
+         "target": "University student portal · black-box assessment", "cvss": "9.4"},
+        {"name": "Insecure Direct Object Reference (IDOR)",
          "target": "demeter-api.trendyol.com · HackerOne"},
-        {"sev": "high", "name": "Stored Cross-Site Scripting (XSS)",
-         "target": "Student Portal · Independent VA", "cvss": "8.3"},
-        {"sev": "high", "name": "IDOR — Unauthenticated Profile Image Enumeration",
-         "target": "Student Portal · Independent VA", "cvss": "7.5"},
-        {"sev": "high", "name": "Unauthenticated API Surface Exposure",
-         "target": "Student Portal · Independent VA", "cvss": "7.5"},
-        {"sev": "high", "name": "Absent Server-Side Input Validation",
-         "target": "Student Portal · Independent VA", "cvss": "7.1"},
     ],
     "skills": {
-        "Core": ["Penetration Testing", "Web Application Security", "API Security",
-                 "Network Security", "Vulnerability Analysis", "Exploitation",
-                 "Privilege Escalation", "SIEM", "SOC Operations", "Incident Response",
-                 "Security Automation (SOAR)", "Threat Intelligence", "EDR",
-                 "Detection Engineering", "Adversary Emulation", "OSINT", "Enumeration",
-                 "Python", "Bash / Shell Scripting"],
-        "Tools": ["Burp Suite", "Metasploit", "Nmap", "SQLMap", "Hydra", "Gobuster",
-                  "Wireshark", "Mythic C2", "ELK Stack (Elasticsearch, Logstash, Kibana)",
-                  "TheHive", "Shuffle SOAR",
-                  "Elastic Defend", "Fleet Server", "T-Pot Honeypots", "Docker", "Linux"],
-        "Methodologies": ["OWASP Top 10", "MITRE ATT&CK", "Cyber Kill Chain",
-                          "Reconnaissance", "Post-Exploitation", "Threat Hunting",
-                          "Log Analysis", "Threat Detection & Response"],
+        "Core": ["Web & API Testing (OWASP Top 10)", "Network Testing", "Exploitation",
+                 "Privilege Escalation", "OSINT", "Reporting"],
+        "Tools": ["Burp Suite", "Nmap", "Metasploit", "SQLMap", "Hydra", "Gobuster",
+                  "Wireshark", "ELK", "Elastic Defend", "TheHive", "Shuffle"],
+        "Languages": ["Python", "Bash", "Linux", "Windows", "Arabic (native)",
+                      "English (near-native)"],
     },
     "certifications": [
         "Certified Associate Penetration Tester (CAPT)",
         "Google Cybersecurity Professional Certificate",
     ],
     "projects": [
-        {"name": "SOClify — SOC-as-a-Service Platform",
-         "when": "Graduation Project · 2026", "url": "https://soclify.vercel.app",
-         "attack": ["T1110", "T1078", "T1105", "T1071", "T1059"]},
-        {"name": "TryHackMe — Offensive Security Practice",
-         "url": "https://tryhackme.com/p/0XLOL"},
+        {"name": "SOClify — SOC-as-a-Service Platform", "when": "Graduation Project",
+         "url": "https://soclify.vercel.app"},
     ],
 }
 
