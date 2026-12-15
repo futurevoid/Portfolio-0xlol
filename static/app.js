@@ -10,7 +10,8 @@ const CV = {
   summary:"Penetration tester and bug bounty hunter focused on web, API, and network testing with Burp Suite, Nmap, and Metasploit. Reported account takeover and IDOR issues on HackerOne, and delivered a black-box assessment with 10 findings (top CVSS 9.4). CAPT certified; BSc in Applied AI.",
   education:{
     degree:"BSc Applied Artificial Intelligence",
-    org:"Damietta University", when:"10/2022 – 06/2026"
+    org:"Damietta University, New Damietta, Egypt", when:"10/2022 – 06/2026",
+    coursework:["Computer Networks","Data Communication","IoT","Embedded Systems","Cryptography"]
   },
   experience:[
     {title:"Bug Bounty & Vulnerability Researcher", org:"HackerOne", when:"01/2026 – Present", bullets:[
@@ -33,24 +34,47 @@ const CV = {
      desc:"A valid JWT session cookie could be replayed, allowing account takeover."},
     {sev:"crit", name:"Account Takeover", target:"University student portal · black-box assessment", cvss:"9.4",
      desc:"Top finding of the assessment (10 findings: 1 Critical, 4 High, 5 Medium)."},
+    {sev:"high", name:"Stored Cross-Site Scripting (XSS)", target:"University student portal · black-box assessment", cvss:"8.3",
+     desc:"Persisted cross-site scripting allowing attacker-controlled script execution within other users' authenticated sessions."},
+    {sev:"high", name:"IDOR — Unauthenticated Profile Image Enumeration", target:"University student portal · black-box assessment", cvss:"7.5",
+     desc:"Direct object reference permitted unauthenticated mass enumeration of user profile images across the platform."},
+    {sev:"high", name:"Unauthenticated API Surface Exposure", target:"University student portal · black-box assessment", cvss:"7.5",
+     desc:"Sensitive API endpoints were reachable without authentication, exposing functionality and data to unauthenticated callers."},
+    {sev:"high", name:"Absent Server-Side Input Validation", target:"University student portal · black-box assessment", cvss:"7.1",
+     desc:"Server-side input validation was absent, leaving endpoints exposed to malformed and malicious input."},
     {sev:"disc", name:"Insecure Direct Object Reference (IDOR)", target:"demeter-api.trendyol.com · HackerOne",
      desc:"Changing the user_id parameter read and modified other users' data."}
   ],
   skills:{
-    Core:["Web & API Testing (OWASP Top 10)","Network Testing","Exploitation","Privilege Escalation","OSINT","Reporting"],
-    Tools:["Burp Suite","Nmap","Metasploit","SQLMap","Hydra","Gobuster","Wireshark","ELK","Elastic Defend","TheHive","Shuffle"],
+    Core:["Web & API Testing (OWASP Top 10)","Network Testing","Exploitation","Privilege Escalation","OSINT","Reporting","SIEM","SOC Operations","Incident Response","Security Automation (SOAR)","Threat Intelligence","EDR","Detection Engineering","Adversary Emulation"],
+    Tools:["Burp Suite","Nmap","Metasploit","SQLMap","Hydra","Gobuster","Wireshark","ELK","Elastic Defend","TheHive","Shuffle","Mythic C2","Fleet Server","T-Pot Honeypots","Docker"],
+    Methodologies:["OWASP Top 10","MITRE ATT&CK","Cyber Kill Chain","Reconnaissance","Post-Exploitation","Threat Hunting","Log Analysis","Threat Detection & Response"],
     Languages:["Python","Bash","Linux","Windows","Arabic (native)","English (near-native)"]
   },
   certs:[
-    {name:"Certified Associate Penetration Tester (CAPT)", bullets:[]},
-    {name:"Google Cybersecurity Professional Certificate", bullets:[]}
+    {name:"Certified Associate Penetration Tester (CAPT)", bullets:[
+      "Demonstrated penetration testing methodologies, ethical hacking principles, and vulnerability assessment across web and network environments.",
+      "Conducted web application and network security testing: XSS, SQL injection, command injection, file inclusion — alongside privilege escalation and system auditing.",
+      "Applied OSINT, cryptography fundamentals, and social engineering in penetration testing operations across Linux and Windows environments."
+    ]},
+    {name:"Google Cybersecurity Professional Certificate", bullets:[
+      "Hands-on experience in network security, endpoint protection, incident response, and SIEM/Splunk operations in simulated enterprise environments.",
+      "Applied risk management, GRC, threat modeling, and security controls; developed practical skills in Python scripting and SQL for cybersecurity tasks."
+    ]}
   ],
   projects:[
     {feat:true, name:"SOClify — SOC-as-a-Service Platform", when:"Graduation Project", url:"https://soclify.vercel.app", bullets:[
       "Self-hosted SOC-as-a-Service across 3 servers.",
       "ELK SIEM, Elastic Defend EDR via Fleet, TheHive, and Shuffle SOAR.",
       "An SSH brute-force alert opens a TheHive case and sends a Telegram message.",
-      "Detections were tested and tuned."
+      "Detections were tested and tuned.",
+      "Validated detection coverage via adversary emulation mapped to MITRE ATT&CK — SSH brute-force @T1110@, compromised credentials @T1078@, Mythic C2 delivery, HTTPS beaconing, and post-exploitation execution @T1105@ @T1071@ @T1059@ — confirming EDR alerting, host isolation, and automated SOAR case creation fired as designed.",
+      "Operated T-Pot honeypots and a threat-intelligence pipeline (MalwareBazaar, URLhaus, OTX, VirusTotal); hardened Linux infrastructure with OOM tuning and automated backup & recovery."
+    ]},
+    {feat:false, name:"TryHackMe — Offensive Security Practice", when:"", url:"https://tryhackme.com/p/0XLOL", bullets:[
+      "Completed Jr Penetration Tester and Web Fundamentals paths: web exploitation, Burp Suite, authentication bypass, file inclusion, SSRF, SQLi, XSS, and command injection.",
+      "Rooted real-world-style machines (Mr. Robot, Steel Mountain) practising enumeration, service exploitation, and privilege escalation end-to-end.",
+      "Earned 14 badges across web hacking, network exploitation, and offensive fundamentals — ranked in the top 5% of the platform globally."
     ]}
   ]
 };
@@ -87,7 +111,7 @@ const R = {
     return `<div class="blk"><h2 class="sec">education <span class="tag">academic</span></h2>
 <div class="entry"><div class="h"><span class="title">${esc(e.degree)}</span><span class="when">${esc(e.when)}</span></div>
 <div class="org">${esc(e.org)}</div>
-</div></div>`;
+<div class="line muted">coursework: ${e.coursework.map(c=>`<span class="chip">${esc(c)}</span>`).join(' ')}</div></div></div>`;
   },
   experience(){
     const items = CV.experience.map(x=>`<div class="entry">
@@ -101,7 +125,7 @@ const R = {
       <div class="h"><span class="sev ${esc(f.sev)}">${f.sev==='crit'?'critical':'disclosed'}</span><span class="vname">${esc(f.name)}</span>${f.cvss?`<span class="cvss">CVSS ${esc(f.cvss)}</span>`:''}</div>
       <div class="tgt">target › ${esc(f.target)}</div><p>${esc(f.desc)}</p></div>`).join('');
     return `<div class="blk"><h2 class="sec">findings <span class="tag">disclosed</span></h2>${items}
-    <div class="line muted">HackerOne items are listed without a severity or CVSS score.</div></div>`;
+    <div class="line muted">CVSS scores are from the independent black-box assessment; HackerOne items are listed without a severity or score.</div></div>`;
   },
   skills(){
     const rows = Object.entries(CV.skills).map(([k,v])=>`<div class="skillrow">
@@ -110,7 +134,7 @@ const R = {
   },
   certs(){
     const items = CV.certs.map(c=>`<div class="entry"><div class="h"><span class="title">${esc(c.name)}</span></div>
-      </div>`).join('');
+      <ul>${c.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('');
     return `<div class="blk"><h2 class="sec">certifications <span class="tag">credentials</span></h2>${items}</div>`;
   },
   projects(){
