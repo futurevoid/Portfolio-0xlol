@@ -154,6 +154,16 @@ const R = {
       <ul>${p.bullets.map(b=>`<li>${attify(b)}</li>`).join('')}</ul></div>`).join('');
     return `<div class="blk"><h2 class="sec">projects <span class="tag">build log</span></h2>${items}</div>`;
   },
+  stats(){
+    const n=CV.findings, crit=n.filter(f=>f.sev==='crit').length;
+    const maxCvss=Math.max(...n.filter(f=>f.cvss).map(f=>parseFloat(f.cvss)));
+    const tools=CV.skills.Tools.length;
+    const row=(k,v)=>`<span class="k">${k}</span><span>${esc(v)}</span>`;
+    return `<div class="blk contact"><h2 class="sec">stats <span class="tag">telemetry</span></h2><div class="kv">
+${row('findings',n.length+' disclosed')}${row('critical',crit)}${row('highest cvss',maxCvss.toFixed(1))}
+${row('tools',tools)}${row('certs',CV.certs.length)}${row('projects',CV.projects.length)}
+</div></div>`;
+  },
   contact(){
     const c=CV.contact;
     return `<div class="blk contact"><h2 class="sec">contact <span class="tag">handshake</span></h2>
@@ -175,6 +185,7 @@ const NAV = [
   {cmd:"skills",       fn:"skills",     hint:"arsenal"},
   {cmd:"certs",        fn:"certs",      hint:"credentials"},
   {cmd:"projects",     fn:"projects",   hint:"build log"},
+  {cmd:"stats",        fn:"stats",      hint:"telemetry"},
   {cmd:"contact",      fn:"contact",    hint:"reach out"},
   {cmd:"help",         fn:"help",       hint:"command index"}
 ];
@@ -202,7 +213,7 @@ function run(raw){
 }
 
 function dumpAll(){
-  ["whoami","education","experience","findings","skills","certs","projects","contact"]
+  ["whoami","education","experience","findings","skills","certs","projects","stats","contact"]
     .forEach(k=>out(R[k]()));
 }
 
@@ -255,6 +266,8 @@ input.addEventListener('keydown',e=>{
   if(e.key==='Enter'){ const v=input.value; if(v.trim()){history.push(v);hpos=history.length;} run(v); input.value=''; }
   else if(e.key==='ArrowUp'){ if(hpos>0){hpos--;input.value=history[hpos];e.preventDefault();} }
   else if(e.key==='ArrowDown'){ if(hpos<history.length-1){hpos++;input.value=history[hpos];} else {hpos=history.length;input.value='';} }
+  else if(e.key==='Tab'){ e.preventDefault(); const v=input.value.trim().toLowerCase();
+    if(v){ const m=[...NAV.map(n=>n.cmd),'clear','resume','api'].filter(c=>c.startsWith(v)); if(m.length===1) input.value=m[0]; } }
   else if(e.key==='l'&&e.ctrlKey){ e.preventDefault(); screen.innerHTML=''; }
 });
 document.querySelector('main').addEventListener('click',e=>{ if(!e.target.closest('a')) input.focus(); });

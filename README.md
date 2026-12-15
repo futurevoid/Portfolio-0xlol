@@ -53,12 +53,13 @@ gunicorn -w 2 -b 0.0.0.0:8000 app:app
 | `skills` | Core / Tools / Methodologies |
 | `certs` | CAPT, Google Cybersecurity |
 | `projects` | SOClify (featured) + TryHackMe |
+| `stats` | quick counts (findings, critical, top CVSS) |
 | `contact` | email, phone, LinkedIn, TryHackMe |
 | `resume` | dumps every section at once |
 | `api` | queries the Flask `/api/profile` endpoint |
 | `help` · `clear` | command index · wipe screen |
 
-Aliases (`summary`, `exp`, `bugs`, `proj`, …), command history (↑/↓), `Ctrl+L` to clear,
+Aliases (`summary`, `exp`, `bugs`, `proj`, …), command history (↑/↓), `Tab` completion, `Ctrl+L` to clear,
 and a few easter eggs (`sudo`, `nmap`) are included.
 
 ## Editing your data
@@ -70,7 +71,7 @@ The profile lives in two mirrored places — keep them in sync:
 ## Notes
 
 - Responsive down to mobile; honours `prefers-reduced-motion`; keyboard accessible.
-- Fonts (Chakra Petch + JetBrains Mono) load from Google Fonts with a monospace fallback,
+- Fonts (Syncopate + Space Mono) load from Google Fonts with a monospace fallback,
   so it still looks right offline or if fonts are blocked.
 
 ## Security hardening
